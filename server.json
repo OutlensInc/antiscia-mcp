@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.antiscia/parts",
+  "title": "Antiscia",
+  "description": "Part specs from manufacturer datasheets: every value with its source quote, URL and fetch date.",
+  "version": "1.0.0",
+  "websiteUrl": "https://antiscia.ai/docs",
+  "icons": [
+    { "src": "https://antiscia.ai/icon.png", "mimeType": "image/png", "sizes": ["512x512"] }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://antiscia.ai/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer API key from https://antiscia.ai/app/keys. Clients that support OAuth can sign in instead.",
+          "value": "Bearer {api_key}",
+          "isRequired": false,
+          "isSecret": true,
+          "variables": {
+            "api_key": { "description": "Your Antiscia API key", "isRequired": true, "isSecret": true }
+          }
+        }
+      ]
+    }
+  ]
+}
